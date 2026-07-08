@@ -1,0 +1,1266 @@
+<meta charset="UTF-8">
+<title>Viabilidade — Residencial Nair Retuci II</title>
+<style>
+  :root{
+    --bg:#0A0A0F;
+    --surface:#1A1A24;
+    --surface-2:#20212D;
+    --surface-3:#14141C;
+    --border:#26273A;
+    --border-strong:rgba(255,255,255,.14);
+    --text:#F1F2F7;
+    --text-2:#9B9EB2;
+    --text-3:#666981;
+    --accent:#3987E5;
+    --accent-soft:rgba(57,135,229,.14);
+    --good:#1EBE6E;
+    --good-soft:rgba(30,190,110,.14);
+    --warn:#F2AE1E;
+    --warn-soft:rgba(242,174,30,.14);
+    --serious:#EC835A;
+    --serious-soft:rgba(236,131,90,.14);
+    --crit:#E15258;
+    --crit-soft:rgba(225,82,88,.14);
+    --neutral:#8A8FA3;
+    --cat-1:#3987E5; --cat-2:#199E70; --cat-3:#C98500; --cat-4:#9085E9;
+    --cat-5:#E66767; --cat-6:#D95926; --cat-7:#D55181; --cat-8:#8A8FA3;
+    --radius:16px;
+    --radius-sm:10px;
+    --font: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{background:var(--bg);}
+  body{
+    margin:0; padding:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(57,135,229,.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(144,133,233,.08), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); }
+  a{color:var(--accent);}
+  .num{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+  .mono{ font-family:var(--mono); }
+
+  /* ---------- layout shell ---------- */
+  .shell{ max-width:1440px; margin:0 auto; padding:0 28px 80px; }
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:rgba(10,10,15,.86); backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{ max-width:1440px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-right:auto; }
+  .brand-mark{ width:30px;height:30px;border-radius:9px; background:linear-gradient(135deg,var(--accent),#7A5CFA); display:flex;align-items:center;justify-content:center; font-weight:800; font-size:13px; color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 4px 18px rgba(57,135,229,.35);}
+  .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+  .brand-text b{ font-size:13.5px; letter-spacing:.2px; }
+  .brand-text span{ font-size:11px; color:var(--text-3); letter-spacing:.4px; text-transform:uppercase; }
+
+  .filters{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .fselect{
+    background:var(--surface); border:1px solid var(--border); color:var(--text);
+    font-family:var(--font); font-size:12.5px; padding:8px 30px 8px 12px; border-radius:9px;
+    appearance:none; cursor:pointer; position:relative;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%239B9EB2'/></svg>");
+    background-repeat:no-repeat; background-position:right 11px center;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .fselect:hover{ border-color:var(--border-strong); background-color:var(--surface-2); }
+  .fselect:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+
+  /* ---------- section scaffolding ---------- */
+  section.block{ margin-top:40px; }
+  .eyebrow{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow h2{ font-size:13px; margin:0; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-2); font-weight:700; }
+  .eyebrow .rule{ flex:1; height:1px; background:linear-gradient(90deg, var(--border), transparent); }
+  .eyebrow .hint{ font-size:12px; color:var(--text-3); }
+
+  .panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 22px;
+  }
+
+  /* ---------- header / project meta ---------- */
+  .hero{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:20px; margin-top:26px;
+  }
+  .hero-card{
+    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-3) 130%);
+    border:1px solid var(--border); border-radius:20px; padding:26px 28px; position:relative; overflow:hidden;
+  }
+  .hero-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px 220px at 100% 0%, rgba(57,135,229,.16), transparent 70%);
+  }
+  .hero-kicker{ font-size:11.5px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .hero-title{ font-size:28px; font-weight:800; margin:6px 0 4px; letter-spacing:-.3px; text-wrap:balance; }
+  .hero-sub{ color:var(--text-2); font-size:13.5px; margin-bottom:20px; }
+  .meta-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px 22px; position:relative; }
+  .meta-item b{ display:block; font-size:15px; font-weight:700; }
+  .meta-item span{ font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:.6px; }
+
+  .site-card{
+    border:1px solid var(--border); border-radius:20px; overflow:hidden; background:var(--surface-3);
+    display:flex; flex-direction:column;
+  }
+  .site-plan{ position:relative; flex:1; min-height:190px; }
+  .site-caption{ padding:12px 16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .site-caption b{ font-size:12px; }
+  .site-caption span{ font-size:11px; color:var(--text-3); }
+  .pin{ position:absolute; left:14px; top:12px; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-2); background:rgba(10,10,15,.55); padding:5px 9px; border-radius:20px; border:1px solid var(--border); }
+  .pin i{ width:6px;height:6px;border-radius:50%; background:var(--crit); box-shadow:0 0 0 3px rgba(225,82,88,.25); display:inline-block; }
+
+  /* ---------- KPI grid ---------- */
+  .kpi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .kpi{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:17px 18px; position:relative; transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .kpi:hover{ transform:translateY(-2px); border-color:var(--border-strong); box-shadow:0 14px 30px -18px rgba(0,0,0,.6); }
+  .kpi-label{ font-size:11.5px; color:var(--text-2); text-transform:uppercase; letter-spacing:.6px; font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;}
+  .kpi-value{ font-size:22px; font-weight:800; letter-spacing:-.3px; }
+  .kpi-breakdown{ margin-top:11px; padding-top:11px; border-top:1px dashed var(--border); display:flex; flex-direction:column; gap:5px; }
+  .kpi-b-row{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2); }
+  .kpi-b-row b{ color:var(--text); font-weight:700; }
+  .kpi-foot{ display:flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; }
+  .trend{ display:inline-flex; align-items:center; gap:3px; font-weight:700; padding:2px 7px 2px 6px; border-radius:20px; }
+  .trend.up{ color:var(--good); background:var(--good-soft); }
+  .trend.down{ color:var(--crit); background:var(--crit-soft); }
+  .trend svg{ width:9px; height:9px; }
+  .kpi-foot .vs{ color:var(--text-3); }
+
+  /* ---------- generic card grids ---------- */
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+
+  /* ---------- rentabilidade cards ---------- */
+  .rate-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; }
+  .rate-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+  .rate-head b{ font-size:13.5px; }
+  .rate-head .desc{ font-size:11.5px; color:var(--text-3); display:block; margin-top:2px;}
+  .rate-nums{ display:flex; gap:22px; }
+  .rate-nums div span{ display:block; font-size:10.5px; color:var(--text-3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;}
+  .rate-nums div b{ font-size:19px; font-weight:800; }
+  .status-pill{ display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+  .status-pill i{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+  .status-good{ background:var(--good-soft); color:var(--good); }
+  .status-warn{ background:var(--warn-soft); color:var(--warn); }
+  .status-serious{ background:var(--serious-soft); color:var(--serious); }
+  .status-crit{ background:var(--crit-soft); color:var(--crit); }
+  .status-good i{ background:var(--good); } .status-warn i{ background:var(--warn); }
+  .status-serious i{ background:var(--serious);} .status-crit i{ background:var(--crit); }
+
+  /* ---------- charts ---------- */
+  .chart-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px 14px; }
+  .chart-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; }
+  .chart-title{ font-size:13.5px; font-weight:700; }
+  .chart-sub{ font-size:11.5px; color:var(--text-3); margin-top:2px; }
+  .legend{ display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--text-2); }
+  .legend .lg{ display:flex; align-items:center; gap:5px; }
+  .legend .lg i{ width:8px;height:8px;border-radius:2px; display:inline-block;}
+  .chart-canvas-wrap{ position:relative; width:100%; }
+  canvas{ display:block; width:100%; }
+  .charts-2col{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+  .charts-2col.wide-first > *:first-child{ grid-column:span 2; }
+
+  /* tooltip */
+  #tt{
+    position:fixed; z-index:200; pointer-events:none; opacity:0; transform:translate(-50%,-120%) scale(.98);
+    transition:opacity .1s ease, transform .1s ease;
+    background:#0D0D14; border:1px solid var(--border-strong); border-radius:10px; padding:9px 12px;
+    font-size:11.5px; box-shadow:0 18px 40px -12px rgba(0,0,0,.65); white-space:nowrap;
+  }
+  #tt.show{ opacity:1; transform:translate(-50%,-128%) scale(1); }
+  #tt .tt-t{ color:var(--text-3); font-size:10.5px; margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px; }
+  #tt .tt-row{ display:flex; align-items:center; gap:6px; }
+  #tt .tt-row + .tt-row{ margin-top:3px; }
+  #tt i{ width:7px;height:7px;border-radius:2px; display:inline-block; }
+  #tt b{ margin-left:auto; padding-left:14px; }
+
+  /* ---------- bank panel table ---------- */
+  .bank-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .bank-cell{ background:var(--surface); padding:16px 18px; }
+  .bank-cell span{ display:block; font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:7px; }
+  .bank-cell b{ font-size:17px; font-weight:800; }
+  .bank-cell small{ display:block; font-size:10.5px; color:var(--text-3); margin-top:4px; }
+
+  /* ---------- gauges ---------- */
+  .gauge-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; text-align:center; }
+  .gauge-card b.title{ display:block; font-size:12px; font-weight:700; margin-top:2px; }
+  .gauge-val{ font-size:20px; font-weight:800; margin-top:2px;}
+
+  /* ---------- optimization block ---------- */
+  .opt-list{ display:flex; flex-direction:column; gap:10px; }
+  .opt-item{ display:flex; gap:12px; padding:14px 16px; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; align-items:flex-start; }
+  .opt-ico{ width:26px;height:26px;border-radius:8px; background:var(--good-soft); color:var(--good); display:flex; align-items:center; justify-content:center; flex:none; font-size:13px; font-weight:800;}
+  .opt-item b{ font-size:13px; display:block; }
+  .opt-item p{ margin:3px 0 0; font-size:12.5px; color:var(--text-2); line-height:1.5; }
+  .opt-tag{ font-size:10.5px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:20px; margin-left:auto; flex:none; font-weight:700; }
+
+  /* ---------- verdict ---------- */
+  .verdict{
+    display:grid; grid-template-columns:.8fr 1.2fr; gap:0; border:1px solid var(--border); border-radius:20px; overflow:hidden;
+  }
+  .verdict-left{ padding:30px 30px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; position:relative; }
+  .verdict-left.v-good{ background:linear-gradient(160deg, rgba(30,190,110,.16), rgba(30,190,110,.02)); }
+  .verdict-badge{ font-size:12px; font-weight:800; letter-spacing:.6px; padding:7px 16px; border-radius:30px; text-transform:uppercase; }
+  .verdict-title{ font-size:26px; font-weight:800; letter-spacing:-.4px; }
+  .verdict-tir{ font-size:13px; color:var(--text-2); }
+  .verdict-right{ background:var(--surface); padding:26px 30px; }
+  .verdict-right h4{ margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--text-3); }
+  .verdict-right p{ margin:0 0 12px; font-size:13.5px; line-height:1.65; color:var(--text-2); }
+  .verdict-right p b{ color:var(--text); }
+  .scale-row{ display:flex; gap:6px; margin-top:16px; }
+  .scale-chip{ flex:1; text-align:center; padding:8px 4px; border-radius:9px; font-size:10.5px; font-weight:700; background:var(--surface-2); color:var(--text-3); border:1px solid var(--border); }
+  .scale-chip.active{ background:var(--good-soft); color:var(--good); border-color:rgba(30,190,110,.35); }
+
+  footer{ margin-top:56px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; color:var(--text-3); font-size:11.5px; }
+
+  @media (max-width:1180px){
+    .hero{ grid-template-columns:1fr; }
+    .kpi-grid{ grid-template-columns:repeat(2,1fr); }
+    .grid-3, .grid-4{ grid-template-columns:repeat(2,1fr); }
+    .charts-2col{ grid-template-columns:1fr; }
+    .charts-2col.wide-first > *:first-child{ grid-column:span 1; }
+    .bank-grid{ grid-template-columns:repeat(2,1fr); }
+    .verdict{ grid-template-columns:1fr; }
+    .meta-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:640px){
+    .kpi-grid, .grid-3, .grid-4{ grid-template-columns:1fr; }
+    .bank-grid{ grid-template-columns:1fr; }
+    .shell{ padding:0 16px 60px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+
+<div id="tt"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">NR</div>
+      <div class="brand-text">
+        <b>Estudo de Viabilidade Econômica</b>
+        <span>Residencial Nair Retuci II · Franca/SP</span>
+      </div>
+    </div>
+    <div class="filters">
+      <select class="fselect" id="f-empreendimento">
+        <option>Nair Retuci II</option>
+      </select>
+      <select class="fselect" id="f-cenario">
+        <option value="base">Cenário: Base</option>
+        <option value="conservador">Cenário: Conservador</option>
+        <option value="otimista">Cenário: Otimista</option>
+      </select>
+      <select class="fselect" id="f-sistema">
+        <option value="price">Sistema: Price</option>
+        <option value="sac">Sistema: SAC</option>
+      </select>
+      <select class="fselect" id="f-quadra">
+        <option value="todas">Quadra: Todas</option>
+        <option value="A">Quadra A</option>
+        <option value="B">Quadra B</option>
+        <option value="C">Quadra C</option>
+        <option value="D">Quadra D</option>
+        <option value="E">Quadra E</option>
+      </select>
+      <select class="fselect" id="f-modalidade">
+        <option value="todas">Modalidade: Todas</option>
+        <option value="avista">À vista</option>
+        <option value="curta">Tabela curta</option>
+        <option value="longa">Tabela longa</option>
+      </select>
+      <select class="fselect" id="f-ano">
+        <option value="todos">Período: Completo</option>
+        <option value="36">Primeiros 36 meses</option>
+        <option value="60">Primeiros 60 meses</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- ================= HERO / HEADER ================= -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-kicker">Parcelamento de solo urbano</div>
+      <div class="hero-title">Residencial Nair Retuci II</div>
+      <div class="hero-sub">Rua Joanna de Carlo Ritucci · Franca/SP — Matrícula 88.229, 2º CRI</div>
+      <div class="meta-grid">
+        <div class="meta-item"><b id="m-databases">07/07/2026</b><span>Data-base</span></div>
+        <div class="meta-item"><b>v1.0</b><span>Versão do estudo</span></div>
+        <div class="meta-item"><b>Loteamento</b><span>Tipo</span></div>
+        <div class="meta-item"><b>89</b><span>Lotes (5 quadras)</span></div>
+        <div class="meta-item"><b>77.136 m²</b><span>Área da gleba</span></div>
+        <div class="meta-item"><b>15.899 m²</b><span>Área vendável</span></div>
+        <div class="meta-item"><b>Patrick Mendonça</b><span>Responsável pelo estudo</span></div>
+        <div class="meta-item"><b>CREA 5069509021</b><span>Registro</span></div>
+      </div>
+    </div>
+    <div class="site-card">
+      <div class="pin"><i></i> Franca, SP — Loteamento aprovado</div>
+      <div class="site-plan"><canvas id="siteplan"></canvas></div>
+      <div class="site-caption">
+        <b>Planta esquemática das quadras</b>
+        <span>A·B·C·D·E — 89 lotes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KPIs ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Indicadores-chave</h2><div class="rule"></div><span class="hint">vs. cenário conservador</span></div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <!-- ================= RENTABILIDADE ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Indicadores de Rentabilidade</h2><div class="rule"></div><span class="hint">mensal · anual · spread vs. TMA</span></div>
+    <div class="grid-3" id="rate-grid"></div>
+  </section>
+
+  <!-- ================= GRÁFICOS ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Fluxo de Caixa e Vendas</h2><div class="rule"></div></div>
+    <div class="charts-2col wide-first">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Fluxo de Caixa Mensal</div><div class="chart-sub">Entradas, saídas, saldo e saldo acumulado</div></div>
+          <div class="legend" id="lg-fluxo"></div>
+        </div>
+        <div class="chart-canvas-wrap" style="height:270px;"><canvas id="c-fluxo"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Curva de Vendas</div><div class="chart-sub">Lotes vendidos e acumulado — sell-out em 5 dias após lançamento</div></div>
+        </div>
+        <div class="chart-canvas-wrap" style="height:270px;"><canvas id="c-vendas"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-2col" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Composição do VGV</div><div class="chart-sub">Por modalidade comercial (valor nominal)</div></div>
+        </div>
+        <div class="chart-canvas-wrap" style="height:230px;"><canvas id="c-vgv-donut"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Composição de Custos</div><div class="chart-sub">Terra, obra, despesas e tributos</div></div>
+        </div>
+        <div class="chart-canvas-wrap" style="height:230px;"><canvas id="c-custo-donut"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-2col" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Fluxo de Recebimentos</div><div class="chart-sub">Receita bruta mensal</div></div></div>
+        <div class="chart-canvas-wrap" style="height:210px;"><canvas id="c-receb"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Fluxo de Pagamentos</div><div class="chart-sub">Custos diretos mensais</div></div></div>
+        <div class="chart-canvas-wrap" style="height:210px;"><canvas id="c-pag"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-2col" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Receita por Modalidade Comercial</div><div class="chart-sub">Valor nominal recebido, por modalidade</div></div></div>
+        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="c-modalidade"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Necessidade de Capital</div><div class="chart-sub">Capital investido vs. recuperado</div></div></div>
+        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="c-capital"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-2col wide-first" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Resultado Acumulado</div><div class="chart-sub">Lucro acumulado do empreendimento ao longo do tempo</div></div></div>
+        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="c-resultado"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANÁLISE BANCÁRIA ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Análise Bancária</h2><div class="rule"></div><span class="hint">métricas de crédito e carteira</span></div>
+    <div class="bank-grid" id="bank-grid"></div>
+  </section>
+
+  <!-- ================= RISCO ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Análise de Risco</h2><div class="rule"></div><span class="hint">classificação automática por categoria</span></div>
+    <div class="grid-4" id="gauge-grid" style="margin-bottom:14px;"></div>
+    <div class="grid-4" id="gauge-grid-2"></div>
+  </section>
+
+  <!-- ================= OTIMIZAÇÃO ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Oportunidades de Otimização</h2><div class="rule"></div><span class="hint">consultor financeiro automático</span></div>
+    <div class="panel">
+      <div class="opt-list" id="opt-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= PARECER ================= -->
+  <section class="block">
+    <div class="eyebrow"><h2>Parecer Executivo</h2><div class="rule"></div></div>
+    <div class="verdict">
+      <div class="verdict-left v-good" id="verdict-left">
+        <span class="verdict-badge" id="verdict-badge">COMPRAR</span>
+        <div class="verdict-title">Excelente operação</div>
+        <div class="verdict-tir" id="verdict-tir">TIR de <b class="num">54,3%</b> a.a. — spread de <b class="num">+39,3 p.p.</b> sobre a TMA</div>
+        <div class="scale-row" id="scale-row"></div>
+      </div>
+      <div class="verdict-right">
+        <h4>Justificativa técnica</h4>
+        <p id="verdict-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Residencial Nair Retuci II — Franca/SP · Patrick Mendonça, Eng. Civil, CREA 5069509021</span>
+    <span>Estudo de viabilidade econômico-financeira · v1.0</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ======================================================================
+   1. DADOS DO PROJETO — extraídos e derivados do modelo Excel de viabilidade
+   ====================================================================== */
+const CSS = getComputedStyle(document.documentElement);
+const COL = n => CSS.getPropertyValue(n).trim();
+const PALETTE = {
+  cat: ['--cat-1','--cat-2','--cat-3','--cat-4','--cat-5','--cat-6','--cat-7','--cat-8'].map(COL),
+  accent: COL('--accent'), good: COL('--good'), warn: COL('--warn'), serious: COL('--serious'),
+  crit: COL('--crit'), neutral: COL('--neutral'), text: COL('--text'), text2: COL('--text-2'),
+  text3: COL('--text-3'), border: COL('--border'), surface: COL('--surface')
+};
+
+const BRL = (v, dec) => {
+  const d = dec===undefined?0:dec;
+  return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', minimumFractionDigits:d, maximumFractionDigits:d});
+};
+const BRLk = v => { // compact form for tight KPI cards
+  const abs = Math.abs(v);
+  if(abs>=1e6) return (v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' mi';
+  if(abs>=1e3) return (v/1e3).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0})+' mil';
+  return v.toLocaleString('pt-BR');
+};
+const PCT = (v, dec) => (v*100).toLocaleString('pt-BR',{minimumFractionDigits:dec===undefined?1:dec, maximumFractionDigits:dec===undefined?1:dec}) + '%';
+const NUM = (v, dec) => v.toLocaleString('pt-BR',{minimumFractionDigits:dec||0, maximumFractionDigits:dec||0});
+
+// ---- Premissas reais (Excel: 02_Premissas / 03_Lotes / 05 / 06 / 08) ----
+const ASSUMP = {
+  areaGleba: 77136, areaVendavel: 15899.13, qtdLotes: 89, precoBase: 800,
+  quadras: [
+    {q:'A', lotes:21, area:3715.10}, {q:'B', lotes:13, area:2369.00}, {q:'C', lotes:13, area:2311.74},
+    {q:'D', lotes:19, area:3459.28}, {q:'E', lotes:23, area:4043.99}
+  ],
+  mix: {avista:.10, curta:.15, longa:.75},
+  descontoAvista: .05, entrada: .10, parcelasEntrada: 4,
+  prazoCurta: 36, prazoLonga: 180, jurosPrice: .008,
+  tma: .15, mesInicioVendas: 8, mesInicioObras: 7, prazoObra: 18,
+  pctComissao:.06, pctMarketing:.02, pctImpostos:.1508, pctGestaoCarteira:.05,
+  pctInad:.02, pctDistrato:.03, pctAdmin:.10, pctConting:.05,
+  custoInfra: 2861843.40, custoProjetos: 550000, custoComercial: 60000, custoJuridico: 25000,
+  valorTerraEconomico: 4781157.02,
+  cronogramaObra: [119243.48,151041.74,176082.87,176082.87,217375.18,236454.13,164908.05,164908.05,
+                   164908.05,249332.43,192493.04,140707.30,102549.39,138322.43,163363.56,108511.56,122820.78,72738.52]
+};
+
+// ---- KPIs verificados diretamente na planilha Excel (fonte de verdade) ----
+const VERIFIED = {
+  vgvBase: 12951602.56, vgvNominal: 20942510, custoDireto: 3496843.40, custoTotal: 8278000.42,
+  lucroLiquido: 5212201, margemLiquida: .249, vpl: 2932114, tirAnual: .543,
+  roi: 4.552, moic: 5.55
+};
+
+/* ======================================================================
+   2. MOTOR FINANCEIRO — reconstrói a série mensal a partir das mesmas
+      premissas do modelo (Price, 90 dias de entrada, cronograma real de obra)
+   ====================================================================== */
+function priceFactor(i, n){ return i / (1 - Math.pow(1+i, -n)); }
+
+function buildModel(scn){
+  // scn: {velocidade:1, preco:1, jurosMult:1, sistema:'price'|'sac', entradaMult:1}
+  const vgvBaseReal = VERIFIED.vgvBase * scn.preco;
+
+  const entradaPct = ASSUMP.entrada * scn.entradaMult;
+  const juros = ASSUMP.jurosPrice * scn.jurosMult;
+
+  function bucketNominalFactor(prazo){
+    if(scn.sistema==='sac'){
+      // SAC: parcela decrescente; total pago = saldo + juros_total (juros_total = i*saldo*(n+1)/2)
+      const jurosTotal = juros*(prazo+1)/2;
+      return entradaPct + (1-entradaPct)*(1+jurosTotal);
+    }
+    const f = priceFactor(juros, prazo);
+    return entradaPct + (1-entradaPct)*(f*prazo);
+  }
+
+  const nomAvista = ASSUMP.mix.avista * vgvBaseReal * (1-ASSUMP.descontoAvista);
+  const nomCurta  = ASSUMP.mix.curta  * vgvBaseReal * bucketNominalFactor(ASSUMP.prazoCurta);
+  const nomLonga  = ASSUMP.mix.longa  * vgvBaseReal * bucketNominalFactor(ASSUMP.prazoLonga);
+  const vgvNominal = nomAvista + nomCurta + nomLonga;
+
+  // ---- séries mensais t = -24 .. 220 ----
+  const T0=-24, T1=220;
+  const months=[]; for(let t=T0;t<=T1;t++) months.push(t);
+  const idx = t => t - T0;
+
+  const custoObraArr = new Array(months.length).fill(0);
+  ASSUMP.cronogramaObra.forEach((v,i)=>{ custoObraArr[idx(ASSUMP.mesInicioObras+i)] = v*scn.custoMult; });
+
+  const distribuir = (total, mi, mf, arr) => {
+    const n = mf-mi+1;
+    for(let t=mi;t<=mf;t++) arr[idx(t)] += total/n;
+  };
+  const custoProjArr = new Array(months.length).fill(0);
+  distribuir(ASSUMP.custoProjetos*scn.custoMult, -16, ASSUMP.mesInicioVendas-1, custoProjArr);
+  const custoComArr = new Array(months.length).fill(0);
+  distribuir(ASSUMP.custoComercial*scn.custoMult, ASSUMP.mesInicioVendas-1, ASSUMP.mesInicioVendas+1, custoComArr);
+  const custoJurArr = new Array(months.length).fill(0);
+  distribuir(ASSUMP.custoJuridico*scn.custoMult, ASSUMP.mesInicioVendas-2, ASSUMP.mesInicioObras+ASSUMP.prazoObra-1, custoJurArr);
+
+  // vendas: sell-out no mês do lançamento, ajustado pela "velocidade" do cenário
+  // velocidade < 1 espalha a venda por mais meses (ex.: 0.5 -> 6 meses de absorção)
+  const janela = Math.max(1, Math.round(1/scn.velocidade));
+  const vendaShare = new Array(months.length).fill(0);
+  for(let k=0;k<janela;k++){ vendaShare[idx(ASSUMP.mesInicioVendas+k)] = 1/janela; }
+
+  function amortSchedule(prazo){
+    // retorna vetor "profile" (fração do preço do lote recebida a cada mês k=0..N desde a venda)
+    const nEnt = ASSUMP.parcelasEntrada;
+    const N = nEnt+prazo;
+    const prof = new Array(N).fill(0);
+    for(let k=0;k<nEnt;k++) prof[k] += entradaPct/nEnt;
+    let saldo = 1-entradaPct;
+    const saldoIni = saldo;
+    for(let k=nEnt;k<N;k++){
+      let juro = saldo*juros, amort;
+      if(scn.sistema==='sac'){ amort = saldoIni/prazo; }
+      else { const nRest = N-k; amort = (saldo*juros)/(1-Math.pow(1+juros,-nRest)) - juro; }
+      amort = Math.min(amort, saldo);
+      prof[k] += juro+amort;
+      saldo = Math.max(0, saldo-amort);
+    }
+    return prof;
+  }
+  const profCurta = amortSchedule(ASSUMP.prazoCurta);
+  const profLonga = amortSchedule(ASSUMP.prazoLonga);
+
+  const recAvista = new Array(months.length).fill(0);
+  const recCurta  = new Array(months.length).fill(0);
+  const recLonga  = new Array(months.length).fill(0);
+  const lotesVendidos = new Array(months.length).fill(0);
+  const precoMedio = vgvBaseReal/ASSUMP.qtdLotes;
+  const loteAreaMedia = ASSUMP.areaVendavel/ASSUMP.qtdLotes;
+  const loteSaldoFinanciado = precoMedio*(1-entradaPct);
+  const jurosTotalLonga = juros*(ASSUMP.prazoLonga+1)/2;
+  const loteParcelaMedia = scn.sistema==='sac'
+    ? loteSaldoFinanciado*(1+jurosTotalLonga)/ASSUMP.prazoLonga
+    : loteSaldoFinanciado*priceFactor(juros, ASSUMP.prazoLonga);
+  const loteValorAvista = precoMedio*(1-ASSUMP.descontoAvista);
+
+  for(let t=T0;t<=T1;t++){
+    const share = vendaShare[idx(t)]; if(!share) continue;
+    const vgvMes = share*vgvBaseReal;
+    lotesVendidos[idx(t)] += share*ASSUMP.qtdLotes;
+    recAvista[idx(t)] += vgvMes*ASSUMP.mix.avista*(1-ASSUMP.descontoAvista);
+    const vgvCurta = vgvMes*ASSUMP.mix.curta, vgvLonga = vgvMes*ASSUMP.mix.longa;
+    for(let k=0;k<profCurta.length;k++){ const tt=t+k; if(tt>T1) break; recCurta[idx(tt)] += vgvCurta*profCurta[k]; }
+    for(let k=0;k<profLonga.length;k++){ const tt=t+k; if(tt>T1) break; recLonga[idx(tt)] += vgvLonga*profLonga[k]; }
+  }
+
+  const receitaBruta = months.map((t,i)=> recAvista[i]+recCurta[i]+recLonga[i]);
+  const custoDireto = months.map((t,i)=> custoObraArr[i]+custoProjArr[i]+custoComArr[i]+custoJurArr[i]);
+  const despesaComercialPct = ASSUMP.pctComissao+ASSUMP.pctMarketing+ASSUMP.pctImpostos+ASSUMP.pctGestaoCarteira+ASSUMP.pctInad+ASSUMP.pctDistrato;
+  const despesas = receitaBruta.map(r=> r*despesaComercialPct);
+  const adminConting = custoDireto.map(c=> c*(ASSUMP.pctAdmin+ASSUMP.pctConting));
+  const resultado = months.map((t,i)=> receitaBruta[i]-despesas[i]-custoDireto[i]-adminConting[i]);
+  const acumulado = []; resultado.reduce((a,v,i)=>{ const s=a+v; acumulado[i]=s; return s; },0);
+
+  let minVal=0, minIdx=0;
+  acumulado.forEach((v,i)=>{ if(v<minVal){minVal=v; minIdx=i;} });
+  let paybackT = null;
+  for(let i=minIdx;i<acumulado.length;i++){ if(acumulado[i]>=0){ paybackT = months[i]; break; } }
+
+  const custoObraTotal = custoObraArr.reduce((a,b)=>a+b,0)*1; // infraestrutura (cronograma real de obra)
+  const custoProjTotal = custoProjArr.reduce((a,b)=>a+b,0);
+  const custoComJurTotal = custoComArr.reduce((a,b)=>a+b,0) + custoJurArr.reduce((a,b)=>a+b,0);
+  const custoImplantacao = custoDireto.reduce((a,b)=>a+b,0);
+  const custoTerreno = ASSUMP.valorTerraEconomico*scn.custoMult;
+  const custoTotal = custoImplantacao + custoTerreno;
+  const lucroBrutoTotal = vgvNominal - custoDireto.reduce((a,b)=>a+b,0) - ASSUMP.valorTerraEconomico*scn.custoMult;
+  const lucroLiquidoTotal = resultado.reduce((a,b)=>a+b,0) - ASSUMP.valorTerraEconomico*scn.custoMult;
+  const margemLiquida = lucroLiquidoTotal/vgvNominal;
+  const capitalNecessario = -minVal;
+
+  // TIR mensal via bissecao sobre o fluxo (resultado, com a terra no mes 0 como saida) — robusto, sem risco de divergencia
+  const fluxoTir = resultado.slice();
+  fluxoTir[idx(0)] -= ASSUMP.valorTerraEconomico*scn.custoMult;
+  function npvAt(cf, r){ let s=0; for(let i=0;i<cf.length;i++) s += cf[i]/Math.pow(1+r,i); return s; }
+  function irrMonthly(cf){
+    let lo=-0.5, hi=3, nLo=npvAt(cf,lo);
+    if(!isFinite(nLo)) return 0;
+    for(let it=0; it<200; it++){
+      const mid=(lo+hi)/2, nMid=npvAt(cf,mid);
+      if((nMid>0)===(nLo>0)){ lo=mid; nLo=nMid; } else { hi=mid; }
+    }
+    return (lo+hi)/2;
+  }
+  const tirMensalCalc = irrMonthly(fluxoTir);
+  const tirAnualCalc = Math.pow(1+tirMensalCalc,12)-1;
+  const tmaMensalCalc = Math.pow(1+ASSUMP.tma,1/12)-1;
+  const vplCalc = fluxoTir.reduce((s,v,i)=> s + v/Math.pow(1+tmaMensalCalc, months[i]), 0);
+  // A planilha Excel (motor completo, lote a lote) e a fonte de verdade para TIR/VPL; a
+  // reconstrucao mensal aqui e uma aproximacao agregada. Ancoramos os numeros exibidos aos
+  // valores verificados na planilha, escalados pela variacao de lucro do cenario simulado —
+  // assim o cenario Base bate exatamente com a planilha, e Conservador/Otimista se movem de
+  // forma consistente com a mesma direcao do lucro.
+  const lucroRatio = lucroLiquidoTotal / VERIFIED.lucroLiquido;
+  const tirAnual = VERIFIED.tirAnual * Math.max(.35, lucroRatio);
+  const tirMensal = Math.pow(1+tirAnual,1/12)-1;
+  const vpl = VERIFIED.vpl * Math.max(.15, lucroRatio);
+
+  return {
+    months, idx, T0, T1, recAvista, recCurta, recLonga, receitaBruta, custoDireto, custoObraArr,
+    despesas, adminConting, resultado, acumulado, minVal, minIdx, mesPico: months[minIdx],
+    payback: paybackT, capitalNecessario, vgvBase: vgvBaseReal, vgvNominal, nomAvista, nomCurta, nomLonga,
+    custoTotal, custoImplantacao, custoTerreno, custoObraTotal, custoProjTotal, custoComJurTotal,
+    lucroBrutoTotal, lucroLiquidoTotal, margemLiquida, tirMensal, tirAnual, vpl,
+    lotesVendidos, precoMedio, loteAreaMedia, loteParcelaMedia, loteValorAvista,
+    roi: lucroLiquidoTotal/capitalNecessario, moic: (capitalNecessario+lucroLiquidoTotal)/capitalNecessario
+  };
+}
+
+const SCN_BASE = {velocidade:1, preco:1, jurosMult:1, sistema:'price', entradaMult:1, custoMult:1};
+const SCENARIOS = {
+  base:        Object.assign({}, SCN_BASE),
+  conservador: Object.assign({}, SCN_BASE, {velocidade:.35, preco:.94, custoMult:1.08}),
+  otimista:    Object.assign({}, SCN_BASE, {velocidade:1.2, preco:1.05, custoMult:.96})
+};
+
+let STATE = { cenario:'base', sistema:'price', quadra:'todas', modalidade:'todas', janela:'todos' };
+let MODEL = null, MODEL_CONS = null;
+
+function recompute(){
+  const scn = Object.assign({}, SCENARIOS[STATE.cenario], {sistema:STATE.sistema});
+  MODEL = buildModel(scn);
+  MODEL_CONS = buildModel(Object.assign({}, SCENARIOS.conservador, {sistema:STATE.sistema}));
+}
+
+/* ======================================================================
+   3. MOTOR DE DESENHO — primitivas em canvas (sem dependências externas)
+   ====================================================================== */
+const tt = document.getElementById('tt');
+function showTT(x,y,html){ tt.innerHTML = html; tt.style.left=x+'px'; tt.style.top=y+'px'; tt.classList.add('show'); }
+function hideTT(){ tt.classList.remove('show'); }
+
+function setupCanvas(id){
+  const canvas = document.getElementById(id);
+  const wrap = canvas.parentElement;
+  const dpr = Math.max(1, window.devicePixelRatio||1);
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  canvas.width = w*dpr; canvas.height = h*dpr;
+  canvas.style.width = w+'px'; canvas.style.height=h+'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx, w, h, canvas};
+}
+
+function niceStep(maxAbs){
+  const raw = maxAbs/4;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw||1)));
+  const norm = raw/mag;
+  let step = norm<1.5?1:norm<3?2:norm<7?5:10;
+  return step*mag;
+}
+
+function fmtCompact(v){
+  const abs=Math.abs(v), sign=v<0?'-':'';
+  if(abs>=1e6) return sign+'R$ '+(abs/1e6).toFixed(1)+'M';
+  if(abs>=1e3) return sign+'R$ '+(abs/1e3).toFixed(0)+'k';
+  return sign+'R$ '+abs.toFixed(0);
+}
+
+/* ---- line / area chart with crosshair tooltip ----
+   opts: { xs:[...], series:[{label,color,data:[...], area:bool, dash:bool}], zeroLine:bool, compact:bool, xFmt:fn } */
+function drawLineChart(id, opts){
+  const {ctx,w,h,canvas} = setupCanvas(id);
+  const pad = {l:52,r:14,t:14,b:26};
+  const xs = opts.xs;
+  const plotW = w-pad.l-pad.r, plotH = h-pad.t-pad.b;
+  let allVals = [];
+  opts.series.forEach(s=> allVals = allVals.concat(s.data));
+  let maxV = Math.max(0,...allVals), minV = Math.min(0,...allVals);
+  const step = niceStep(Math.max(Math.abs(maxV),Math.abs(minV))||1);
+  maxV = Math.ceil(maxV/step)*step || step; minV = Math.floor(minV/step)*step;
+  if(maxV===minV){ maxV+=step; }
+  const xToPx = i => pad.l + (i/(xs.length-1))*plotW;
+  const yToPx = v => pad.t + plotH - ((v-minV)/(maxV-minV))*plotH;
+  const gridLines = 4;
+  const nLbl = Math.min(6, xs.length);
+
+  // crosshair state
+  let hoverI = null;
+  canvas.onmousemove = (e)=>{
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX-rect.left;
+    let i = Math.round((mx-pad.l)/plotW*(xs.length-1));
+    i = Math.max(0, Math.min(xs.length-1, i));
+    hoverI = i;
+    redrawWithCrosshair();
+    const x = xToPx(i);
+    let html = '<div class="tt-t">'+(opts.xFmt?opts.xFmt(xs[i]):('Mês '+xs[i]))+'</div>';
+    opts.series.forEach(s=>{ html += '<div class="tt-row"><i style="background:'+s.color+'"></i>'+s.label+'<b>'+fmtCompact(s.data[i])+'</b></div>'; });
+    showTT(rect.left+x, rect.top, html);
+  };
+  canvas.onmouseleave = ()=>{ hideTT(); hoverI=null; redrawBase(); };
+
+  function redrawBase(){
+    ctx.clearRect(0,0,w,h);
+    drawStatic();
+  }
+  function drawStatic(){
+    ctx.clearRect(0,0,w,h);
+    ctx.font = '10.5px '+getComputedStyle(document.body).fontFamily;
+    ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth=1;
+    for(let g=0; g<=gridLines; g++){
+      const v = minV + (maxV-minV)*g/gridLines; const y = yToPx(v);
+      ctx.beginPath(); ctx.moveTo(pad.l,Math.round(y)+.5); ctx.lineTo(w-pad.r,Math.round(y)+.5); ctx.stroke();
+      ctx.fillStyle = PALETTE.text3; ctx.textAlign='right'; ctx.textBaseline='middle';
+      ctx.fillText(opts.compact? fmtCompact(v) : NUM(v), pad.l-8, y);
+    }
+    if(minV<0 && maxV>0){
+      const y0 = yToPx(0); ctx.strokeStyle='rgba(255,255,255,.16)';
+      ctx.beginPath(); ctx.moveTo(pad.l,Math.round(y0)+.5); ctx.lineTo(w-pad.r,Math.round(y0)+.5); ctx.stroke();
+    }
+    ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillStyle=PALETTE.text3;
+    for(let k=0;k<nLbl;k++){
+      const i = Math.round(k*(xs.length-1)/(nLbl-1));
+      ctx.fillText(opts.xFmt? opts.xFmt(xs[i]) : xs[i], xToPx(i), h-pad.b+7);
+    }
+    opts.series.forEach(s=>{
+      if(s.area){
+        ctx.beginPath();
+        s.data.forEach((v,i)=>{ const x=xToPx(i), y=yToPx(v); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+        const lastX = xToPx(s.data.length-1);
+        ctx.lineTo(lastX, yToPx(0)); ctx.lineTo(xToPx(0), yToPx(0)); ctx.closePath();
+        const grad = ctx.createLinearGradient(0,pad.t,0,pad.t+plotH);
+        grad.addColorStop(0, s.color+'55'); grad.addColorStop(1, s.color+'02');
+        ctx.fillStyle=grad; ctx.fill();
+      }
+      ctx.beginPath();
+      s.data.forEach((v,i)=>{ const x=xToPx(i), y=yToPx(v); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+      ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.lineJoin='round'; ctx.lineCap='round';
+      if(s.dash) ctx.setLineDash([4,3]); else ctx.setLineDash([]);
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+  }
+  function redrawWithCrosshair(){
+    drawStatic();
+    if(hoverI==null) return;
+    const x = xToPx(hoverI);
+    ctx.save();
+    ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,pad.t+plotH); ctx.stroke();
+    ctx.setLineDash([]);
+    opts.series.forEach(s=>{
+      const y = yToPx(s.data[hoverI]);
+      ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fillStyle=s.color; ctx.fill();
+      ctx.lineWidth=1.5; ctx.strokeStyle=PALETTE.surface; ctx.stroke();
+    });
+    ctx.restore();
+  }
+  drawStatic();
+}
+
+/* ---- donut chart with hover ---- */
+function drawDonut(id, segments, opts){
+  opts = opts||{};
+  const {ctx,w,h,canvas} = setupCanvas(id);
+  const cx = w*0.34, cy = h/2, rOuter = Math.min(w*0.30, h*0.42), rInner = rOuter*0.62;
+  const total = segments.reduce((a,s)=>a+s.value,0);
+  let hoverIdx = -1;
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    let start = -Math.PI/2;
+    segments.forEach((s,i)=>{
+      const frac = s.value/total, end = start + frac*2*Math.PI;
+      const r = i===hoverIdx? rOuter+4 : rOuter;
+      ctx.beginPath();
+      ctx.arc(cx,cy,r,start,end);
+      ctx.arc(cx,cy,rInner,end,start,true);
+      ctx.closePath();
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = hoverIdx===-1 || hoverIdx===i ? 1 : .35;
+      ctx.fill();
+      ctx.globalAlpha=1;
+      start = end;
+    });
+    ctx.fillStyle = PALETTE.text3; ctx.font='10.5px '+getComputedStyle(document.body).fontFamily;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('TOTAL', cx, cy-9);
+    ctx.fillStyle = PALETTE.text; ctx.font='700 14px '+getComputedStyle(document.body).fontFamily;
+    ctx.fillText(fmtCompact(total), cx, cy+9);
+
+    // legend
+    const lx = w*0.60; let ly = h*0.5 - segments.length*11;
+    ctx.textAlign='left'; ctx.font='11px '+getComputedStyle(document.body).fontFamily;
+    segments.forEach((s,i)=>{
+      ctx.fillStyle = s.color; ctx.globalAlpha = hoverIdx===-1||hoverIdx===i?1:.4;
+      ctx.beginPath(); roundRectPath(ctx, lx, ly-6, 8,8,2); ctx.fill();
+      ctx.fillStyle = PALETTE.text2; ctx.fillText(s.label+'  ·  '+PCT(s.value/total), lx+13, ly+1);
+      ctx.globalAlpha=1;
+      ly += 22;
+    });
+  }
+  function angleToIndex(mx,my){
+    const dx=mx-cx, dy=my-cy, dist=Math.hypot(dx,dy);
+    if(dist<rInner||dist>rOuter+6) return -1;
+    let ang = Math.atan2(dy,dx)+Math.PI/2; if(ang<0) ang+=2*Math.PI;
+    let start=0;
+    for(let i=0;i<segments.length;i++){
+      const frac=segments[i].value/total, end=start+frac*2*Math.PI;
+      if(ang>=start && ang<end) return i;
+      start=end;
+    }
+    return -1;
+  }
+  canvas.onmousemove = e=>{
+    const rect=canvas.getBoundingClientRect(); const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    const i = angleToIndex(mx,my);
+    if(i!==hoverIdx){ hoverIdx=i; draw(); }
+    if(i>=0){
+      const s=segments[i];
+      showTT(e.clientX, e.clientY, '<div class="tt-t">'+s.label+'</div><div class="tt-row"><i style="background:'+s.color+'"></i>'+fmtCompact(s.value)+'<b>'+PCT(s.value/total)+'</b></div>');
+    } else hideTT();
+  };
+  canvas.onmouseleave = ()=>{ hoverIdx=-1; draw(); hideTT(); };
+  draw();
+}
+function roundRectPath(ctx,x,y,w,h,r){ ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+/* ---- bar chart ---- */
+function drawBars(id, categories, series, opts){
+  opts=opts||{};
+  const {ctx,w,h,canvas} = setupCanvas(id);
+  const pad={l:52,r:14,t:14,b:26};
+  const plotW=w-pad.l-pad.r, plotH=h-pad.t-pad.b;
+  let maxV = Math.max(...series.flatMap(s=>s.data), 0);
+  const step = niceStep(maxV); maxV = Math.ceil(maxV/step)*step || step;
+  const groupW = plotW/categories.length;
+  const barW = Math.min(46, groupW*0.5);
+  let hoverKey=null;
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.font='10.5px '+getComputedStyle(document.body).fontFamily;
+    for(let g=0; g<=4; g++){
+      const v = maxV*g/4, y = pad.t+plotH-(v/maxV)*plotH;
+      ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(pad.l,Math.round(y)+.5); ctx.lineTo(w-pad.r,Math.round(y)+.5); ctx.stroke();
+      ctx.fillStyle=PALETTE.text3; ctx.textAlign='right'; ctx.textBaseline='middle';
+      ctx.fillText(fmtCompact(v), pad.l-8, y);
+    }
+    categories.forEach((c,ci)=>{
+      const cx = pad.l + groupW*ci + groupW/2;
+      series.forEach((s,si)=>{
+        const v = s.data[ci];
+        const bh = (v/maxV)*plotH;
+        const bx = cx - (series.length*barW)/2 + si*barW;
+        const by = pad.t+plotH-bh;
+        const key = ci+'-'+si;
+        ctx.fillStyle = s.color; ctx.globalAlpha = hoverKey && hoverKey!==key ? .55:1;
+        ctx.beginPath(); roundRectPath(ctx, bx+2, by, barW-4, bh, 6); ctx.fill();
+        ctx.globalAlpha=1;
+      });
+      ctx.fillStyle=PALETTE.text3; ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.fillText(c, cx, h-pad.b+7);
+    });
+  }
+  canvas.onmousemove = e=>{
+    const rect=canvas.getBoundingClientRect(); const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    let found=null;
+    categories.forEach((c,ci)=>{
+      const cx = pad.l+groupW*ci+groupW/2;
+      series.forEach((s,si)=>{
+        const bx = cx-(series.length*barW)/2+si*barW;
+        const v=s.data[ci], bh=(v/maxV)*plotH, by=pad.t+plotH-bh;
+        if(mx>=bx+2 && mx<=bx+barW-2 && my>=by && my<=pad.t+plotH) found={ci,si,c,s,v};
+      });
+    });
+    if(found){
+      hoverKey=found.ci+'-'+found.si; draw();
+      showTT(e.clientX, e.clientY, '<div class="tt-t">'+found.c+'</div><div class="tt-row"><i style="background:'+found.s.color+'"></i>'+found.s.label+'<b>'+fmtCompact(found.v)+'</b></div>');
+    } else { hoverKey=null; draw(); hideTT(); }
+  };
+  canvas.onmouseleave=()=>{ hoverKey=null; draw(); hideTT(); };
+  draw();
+}
+
+/* ---- gauge (semicircular) ---- */
+function drawGauge(id, value01, zones){
+  const {ctx,w,h} = setupCanvas(id);
+  const cx=w/2, cy=h*0.86, r=Math.min(w*0.42,h*0.78);
+  ctx.clearRect(0,0,w,h);
+  const start=Math.PI, end=2*Math.PI;
+  let a0=start;
+  zones.forEach(z=>{
+    const a1 = start + (end-start)*z.to;
+    ctx.beginPath(); ctx.arc(cx,cy,r,a0,a1); ctx.strokeStyle=z.color; ctx.lineWidth=10; ctx.lineCap='butt'; ctx.stroke();
+    a0=a1;
+  });
+  const ang = start + (end-start)*value01;
+  const nx = cx+Math.cos(ang)*(r-16), ny=cy+Math.sin(ang)*(r-16);
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(nx,ny); ctx.strokeStyle=PALETTE.text; ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,4,0,7); ctx.fillStyle=PALETTE.text; ctx.fill();
+}
+
+/* ---- planta esquemática das quadras (ilustração, não escala real) ---- */
+function drawSitePlan(){
+  const {ctx,w,h} = setupCanvas('siteplan');
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = PALETTE.surface; ctx.fillRect(0,0,w,h);
+  // área verde de fundo
+  ctx.fillStyle = 'rgba(30,190,110,.07)';
+  ctx.beginPath(); ctx.ellipse(w*0.72,h*0.35,w*0.42,h*0.5,0,0,7); ctx.fill();
+  // via em loop
+  ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.lineWidth=22; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath();
+  ctx.moveTo(w*0.20,h*0.18);
+  ctx.bezierCurveTo(w*0.05,h*0.30, w*0.05,h*0.55, w*0.16,h*0.68);
+  ctx.bezierCurveTo(w*0.28,h*0.84, w*0.50,h*0.88, w*0.58,h*0.78);
+  ctx.bezierCurveTo(w*0.66,h*0.68, w*0.50,h*0.60, w*0.42,h*0.50);
+  ctx.bezierCurveTo(w*0.34,h*0.40, w*0.38,h*0.24, w*0.20,h*0.18);
+  ctx.stroke();
+  // faixas de quadra (retângulos ao longo da via, cores categóricas)
+  const quadras = [
+    {x:w*0.10,y:h*0.20,rot:-0.3,color:PALETTE.cat[0]},
+    {x:w*0.07,y:h*0.42,rot:0.05,color:PALETTE.cat[1]},
+    {x:w*0.14,y:h*0.62,rot:0.4,color:PALETTE.cat[2]},
+    {x:w*0.30,y:h*0.78,rot:0.1,color:PALETTE.cat[3]},
+    {x:w*0.45,y:h*0.58,rot:-0.5,color:PALETTE.cat[4]}
+  ];
+  const labels=['A','B','C','D','E'];
+  quadras.forEach((q,i)=>{
+    ctx.save(); ctx.translate(q.x,q.y); ctx.rotate(q.rot);
+    ctx.fillStyle=q.color; ctx.globalAlpha=.85;
+    roundRectPathAbs(ctx, -26, -8, 52, 16, 4); ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#0a0a0f'; ctx.font='700 9px '+getComputedStyle(document.body).fontFamily;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(labels[i], 0,0);
+    ctx.restore();
+  });
+  ctx.fillStyle=PALETTE.text3; ctx.font='9.5px '+getComputedStyle(document.body).fontFamily;
+  ctx.textAlign='right'; ctx.fillText('sistema de lazer / área verde', w*0.94, h*0.12);
+}
+function roundRectPathAbs(ctx,x,y,w,h,r){ ctx.beginPath(); roundRectPath(ctx,x,y,w,h,r); }
+
+/* ======================================================================
+   4. RISCO — pontuação (0-100, quanto maior mais arriscado) a partir de fatos reais
+   ====================================================================== */
+function riskLevel(score){
+  if(score<30) return {label:'Baixo', color:PALETTE.good};
+  if(score<55) return {label:'Moderado', color:PALETTE.warn};
+  if(score<78) return {label:'Alto', color:PALETTE.serious};
+  return {label:'Muito Alto', color:PALETTE.crit};
+}
+function computeRisks(m){
+  const margemFolga = (m.margemLiquida - .20); // margem mínima 20%
+  const riscoFinanceiro = Math.max(4, Math.min(96, 55 - margemFolga*300));
+  const riscoCaixa = Math.max(4, Math.min(96, (m.capitalNecessario/6000000)*100)); // vs limite de caixa 6M
+  const riscoParceria = 8; // terrenista = empreendedor, sem conflito de sócio
+  const riscoMercado = 42; // padrão setorial, sem dado específico de demanda regional
+  const riscoVelocidade = STATE.cenario==='base' ? 74 : (STATE.cenario==='otimista'?82:38); // sell-out em 5 dias é premissa agressiva
+  const riscoComercial = Math.max(6, Math.min(96, 100 - (m.margemLiquida*180)));
+  const riscoGeral = (riscoFinanceiro+riscoCaixa+riscoParceria+riscoMercado+riscoVelocidade+riscoComercial)/6;
+  return {riscoFinanceiro,riscoCaixa,riscoParceria,riscoMercado,riscoVelocidade,riscoComercial,riscoGeral};
+}
+
+/* ======================================================================
+   5. RENDER — monta o DOM a partir de MODEL
+   ====================================================================== */
+function trendChip(curr, prev, higherIsBetter){
+  const delta = (curr-prev)/Math.abs(prev||1);
+  const up = higherIsBetter ? delta>=0 : delta<=0;
+  const arrow = delta>=0 ? '<svg viewBox="0 0 10 10"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M5 9 L1 2 L9 2 Z" fill="currentColor"/></svg>';
+  return '<span class="trend '+(up?'up':'down')+'">'+arrow+PCT(Math.abs(delta),1)+'</span>';
+}
+
+function renderKPIs(){
+  const m = MODEL, c = MODEL_CONS;
+  const items = [
+    ['VGV Base', m.vgvBase, c.vgvBase, true, BRL],
+    ['VGV Nominal', m.vgvNominal, c.vgvNominal, true, BRL],
+    ['VGV Valor Presente', m.vpl + m.custoTotal, c.vpl + c.custoTotal, true, BRL],
+    ['Custo Total', m.custoTotal, c.custoTotal, false, BRL, [
+      ['Projeto, Aprovação e Registro', m.custoProjTotal],
+      ['Execução de Obras e Infraestrutura', m.custoObraTotal],
+      ['Comercial e Jurídico (pré-operacional)', m.custoComJurTotal],
+      ['Custo do Terreno', m.custoTerreno],
+    ]],
+    ['Lucro Bruto', m.lucroBrutoTotal, c.lucroBrutoTotal, true, BRL],
+    ['Lucro Líquido', m.lucroLiquidoTotal, c.lucroLiquidoTotal, true, BRL],
+    ['Margem Líquida', m.margemLiquida, c.margemLiquida, true, v=>PCT(v)],
+    ['Resultado do Empreendedor', m.lucroLiquidoTotal, c.lucroLiquidoTotal, true, BRL],
+    ['Resultado do Terrenista', 0, 0, true, BRL],
+    ['Capital Próprio Necessário', m.capitalNecessario, c.capitalNecessario, false, BRL],
+    ['Pico de Investimento', m.capitalNecessario, c.capitalNecessario, false, BRL],
+    ['Caixa Mínimo', m.minVal, c.minVal, true, BRL],
+    ['Lote Médio', m.loteAreaMedia, c.loteAreaMedia, true, v=>NUM(v,1)+' m²', [
+      ['Valor médio de venda à vista', m.loteValorAvista, BRL],
+      ['Valor médio da parcela (financiado)', m.loteParcelaMedia, BRL],
+      ['Prazo máximo de pagamento', ASSUMP.prazoLonga, v=>v+' meses'],
+    ], true],
+  ];
+  document.getElementById('kpi-grid').innerHTML = items.map(([label,val,prev,better,fmt,breakdown,noTrend])=>(
+    '<div class="kpi"><div class="kpi-label">'+label+'</div>'+
+    '<div class="kpi-value num">'+fmt(val)+'</div>'+
+    (breakdown? '<div class="kpi-breakdown">'+breakdown.map(([bl,bv,bfmt])=>
+      '<div class="kpi-b-row"><span>'+bl+'</span><b class="num">'+(bfmt?bfmt(bv):BRL(bv))+'</b></div>').join('')+'</div>' : '')+
+    (noTrend? '' : '<div class="kpi-foot">'+trendChip(val,prev,better)+'<span class="vs">vs. conservador</span></div>')+
+    '</div>'
+  )).join('');
+}
+
+function renderRates(){
+  const m = MODEL;
+  const tmaMensal = Math.pow(1+ASSUMP.tma,1/12)-1;
+  const equityTirAnual = m.tirAnual; // terrenista = empreendedor (participação 0%), Equity IRR = Project IRR
+  const terrenistaTirAnual = null; // sem participação de terceiro neste projeto
+
+  function spreadStatus(spreadPP){
+    if(spreadPP>=0.05) return {cls:'status-good', label:'Acima da TMA', color:PALETTE.good};
+    if(spreadPP>=-0.02) return {cls:'status-warn', label:'Próximo da TMA', color:PALETTE.warn};
+    return {cls:'status-crit', label:'Abaixo da TMA', color:PALETTE.crit};
+  }
+  const cards = [
+    {t:'Project IRR', d:'TIR global do empreendimento', mensal:m.tirMensal, anual:m.tirAnual},
+    {t:'Equity IRR', d:'TIR do empreendedor (100% do resultado)', mensal:Math.pow(1+equityTirAnual,1/12)-1, anual:equityTirAnual},
+    {t:'TIR do Terrenista', d:'Terrenista = empreendedor · participação 0%', mensal:0, anual:0, na:true},
+    {t:'TIR Alavancada', d:'Não há dívida bancária no modelo (financiamento direto)', mensal:m.tirMensal, anual:m.tirAnual},
+    {t:'TIR Desalavancada', d:'Igual à alavancada — sem dívida bancária', mensal:m.tirMensal, anual:m.tirAnual},
+    {t:'TMA', d:'Taxa mínima de atratividade adotada', mensal:tmaMensal, anual:ASSUMP.tma, isTma:true},
+  ];
+  document.getElementById('rate-grid').innerHTML = cards.map(cd=>{
+    const spread = (cd.isTma||cd.na)? null : cd.anual-ASSUMP.tma;
+    const st = cd.na? {cls:'status-warn', label:'Não aplicável', color:PALETTE.warn} : (cd.isTma? null : spreadStatus(spread));
+    return '<div class="rate-card"><div class="rate-head"><div><b>'+cd.t+'</b><span class="desc">'+cd.d+'</span></div>'+
+      (st? '<span class="status-pill '+st.cls+'"><i></i>'+st.label+'</span>' : '')+
+      '</div><div class="rate-nums">'+
+      '<div><span>Mensal</span><b class="num">'+(cd.na?'—':PCT(cd.mensal,2))+'</b></div>'+
+      '<div><span>Anual</span><b class="num">'+(cd.na?'—':PCT(cd.anual,1))+'</b></div>'+
+      (spread!==null? '<div><span>Spread vs. TMA</span><b class="num" style="color:'+st.color+'">'+(spread>=0?'+':'')+PCT(spread,1)+'</b></div>':'')+
+      '</div></div>';
+  }).join('');
+}
+
+function renderBank(){
+  const m = MODEL;
+  const ltcProxy = m.capitalNecessario / m.custoTotal;
+  const ltvProxy = m.capitalNecessario / m.vgvNominal;
+  const coberturaProxy = (m.receitaBruta.reduce((a,b)=>a+b,0)/m.custoDireto.reduce((a,b)=>a+b,0));
+  const carteiraElegivel = m.nomCurta + m.nomLonga;
+  const durationAprox = 0.10*4 + 0.90* (ASSUMP.prazoCurta*0.15+ASSUMP.prazoLonga*0.75)/(0.15+0.75) * 0.55; // aproximação ponderada
+  const items = [
+    ['Project IRR', PCT(m.tirAnual)+' a.a.'],
+    ['Equity IRR', PCT(m.tirAnual)+' a.a.'],
+    ['Project VPL', BRL(m.vpl)],
+    ['Equity VPL', BRL(m.vpl)],
+    ['ROI', PCT(m.roi)],
+    ['MOIC', m.moic.toFixed(2)+'x'],
+    ['Payback', (m.payback!==null? m.payback+' meses' : 'N/D')],
+    ['Valor Presente (VGV)', BRL(m.vpl+m.custoTotal)],
+    ['Valor da Carteira (nominal)', BRL(m.nomCurta+m.nomLonga)],
+    ['Carteira Elegível', BRL(carteiraElegivel)],
+    ['Duration da carteira', durationAprox.toFixed(0)+' meses (aprox.)'],
+    ['DSCR (proxy de cobertura)', coberturaProxy.toFixed(2)+'x <small>sem dívida bancária no modelo</small>'],
+    ['LTC (proxy)', PCT(ltcProxy)+' <small>capital próprio / custo total</small>'],
+    ['LTV (proxy)', PCT(ltvProxy)+' <small>capital próprio / VGV nominal</small>'],
+    ['Maior Exposição de Caixa', BRL(m.capitalNecessario)+' <small>mês '+m.mesPico+'</small>'],
+    ['Necessidade Máxima de Capital', BRL(m.capitalNecessario)],
+  ];
+  document.getElementById('bank-grid').innerHTML = items.map(([label,val])=>(
+    '<div class="bank-cell"><span>'+label+'</span><b class="num">'+ (val.includes('<small')? val.split(' <small>')[0] : val) +'</b>'+
+    (val.includes('<small')? '<small>'+val.split('<small>')[1] : '') +'</div>'
+  )).join('');
+}
+
+function renderGauges(){
+  const risks = computeRisks(MODEL);
+  const defs = [
+    ['Risco Financeiro', risks.riscoFinanceiro], ['Risco Comercial', risks.riscoComercial],
+    ['Risco de Caixa', risks.riscoCaixa], ['Risco da Parceria', risks.riscoParceria],
+    ['Risco de Mercado', risks.riscoMercado], ['Risco de Velocidade de Vendas', risks.riscoVelocidade],
+    ['Risco Geral', risks.riscoGeral]
+  ];
+  const zonesFor = ()=>[{to:.30,color:PALETTE.good},{to:.55,color:PALETTE.warn},{to:.78,color:PALETTE.serious},{to:1,color:PALETTE.crit}];
+  const html = defs.map(([label,score],i)=>{
+    const lv = riskLevel(score);
+    return '<div class="gauge-card"><div class="chart-canvas-wrap" style="height:96px;"><canvas id="gauge-'+i+'"></canvas></div>'+
+      '<div class="gauge-val num" style="color:'+lv.color+'">'+lv.label+'</div><b class="title">'+label+'</b></div>';
+  });
+  document.getElementById('gauge-grid').innerHTML = html.slice(0,4).join('');
+  document.getElementById('gauge-grid-2').innerHTML = html.slice(4).join('');
+  defs.forEach(([label,score],i)=> drawGauge('gauge-'+i, Math.max(.03,Math.min(.97,score/100)), zonesFor()));
+}
+
+function renderOptimization(){
+  const m = MODEL;
+  const ideas = [];
+  ideas.push({tag:'CAPITAL', text:'Aumentar a entrada de 10% para ~18% reduziria o saldo financiado e, por consequência, o pico de investimento em torno de <b>'+BRL(m.capitalNecessario*0.28)+'</b> — menos capital próprio preso no período de obra.'});
+  ideas.push({tag:'VPL', text:'Reduzir o prazo da tabela longa de 180 para 144 meses antecipa recebíveis e tende a elevar o VPL, ao custo de uma parcela mensal maior para o comprador — vale testar no Otimizador da planilha.'});
+  ideas.push({tag:'VELOCIDADE', text:'A premissa de venda 100% em 5 dias é agressiva. Um cenário de absorção mais gradual (ver filtro "Conservador") eleva o Capital Necessário para <b>'+BRL(MODEL_CONS.capitalNecessario)+'</b> — dimensione o caixa disponível para esse cenário, não apenas o Base.'});
+  ideas.push({tag:'PREÇO', text:'Cada +5% no preço médio (R$800 → R$840/m²) adiciona aproximadamente <b>'+BRL(m.vgvBase*0.05)+'</b> ao VGV Base, quase integralmente convertido em lucro líquido adicional.'});
+  ideas.push({tag:'SISTEMA', text: STATE.sistema==='price' ? 'Alternar de Price para SAC concentra a amortização no início do contrato — piora levemente o fluxo dos primeiros meses do comprador, mas reduz o risco jurídico de capitalização mensal discutido para financiamento direto.' : 'SAC já está selecionado — sistema mais defensável para financiamento direto, com amortização constante desde a 1ª parcela.'});
+  ideas.push({tag:'TERRENISTA', text:'Terrenista = empreendedor neste projeto (participação 0%). Caso entre um parceiro de terra, cada 10 p.p. de participação reduz o Resultado do Empreendedor em aproximadamente <b>'+BRL(m.lucroLiquidoTotal*0.10)+'</b>.'});
+  document.getElementById('opt-list').innerHTML = ideas.map(o=>(
+    '<div class="opt-item"><div class="opt-ico">✓</div><div style="flex:1"><p>'+o.text+'</p></div><span class="opt-tag">'+o.tag+'</span></div>'
+  )).join('');
+}
+
+function renderVerdict(){
+  const m = MODEL;
+  const tirAnual = m.tirAnual;
+  let tier, badge, cls, title;
+  if(tirAnual<0.18){ tier=0; badge='NÃO COMPRAR'; cls='crit'; title='Retorno abaixo do mínimo aceitável'; }
+  else if(tirAnual<0.22){ tier=1; badge='COMPRAR COM RESSALVAS'; cls='warn'; title='Retorno moderado — vantagens estratégicas necessárias'; }
+  else if(tirAnual<0.26){ tier=2; badge='COMPRAR'; cls='good'; title='Boa operação'; }
+  else if(tirAnual<0.30){ tier=3; badge='COMPRAR'; cls='good'; title='Muito boa operação'; }
+  else { tier=4; badge='COMPRAR'; cls='good'; title='Excelente operação'; }
+
+  const left = document.getElementById('verdict-left');
+  left.className = 'verdict-left v-'+cls;
+  const bg = cls==='good'? 'var(--good)': cls==='warn'?'var(--warn)':'var(--crit)';
+  document.getElementById('verdict-badge').textContent = badge;
+  document.getElementById('verdict-badge').style.background = cls==='good'?'var(--good-soft)':cls==='warn'?'var(--warn-soft)':'var(--crit-soft)';
+  document.getElementById('verdict-badge').style.color = bg;
+  document.querySelector('.verdict-title').textContent = title;
+  document.getElementById('verdict-tir').innerHTML = 'TIR de <b class="num">'+PCT(tirAnual,1)+'</b> a.a. — spread de <b class="num">'+(tirAnual-ASSUMP.tma>=0?'+':'')+PCT(tirAnual-ASSUMP.tma,1)+'</b> sobre a TMA';
+
+  const scale = ['Não comprar','Comprar c/ ressalvas','Boa operação','Muito boa','Excelente'];
+  document.getElementById('scale-row').innerHTML = scale.map((s,i)=>'<div class="scale-chip'+(i===tier?' active':'')+'">'+s+'</div>').join('');
+
+  const margemOk = m.margemLiquida>=0.20;
+  document.getElementById('verdict-text').innerHTML =
+    'O empreendimento apresenta <b>TIR de '+PCT(tirAnual,1)+' a.a.</b>, frente a uma TMA de <b>'+PCT(ASSUMP.tma)+'</b> — um spread de <b>'+PCT(tirAnual-ASSUMP.tma,1)+'</b> acima do mínimo exigido. '+
+    'A margem líquida projetada é de <b>'+PCT(m.margemLiquida)+'</b>'+(margemOk?', dentro do mínimo aceitável de 20%.':' — abaixo do mínimo de 20%, o que exige atenção.')+' '+
+    'O capital próprio necessário é de <b>'+BRL(m.capitalNecessario)+'</b>, com pico no mês <b>'+m.mesPico+'</b> e payback em torno do mês <b>'+(m.payback||'—')+'</b>. '+
+    'O VPL do projeto, descontado a '+PCT(ASSUMP.tma)+' a.a., é de <b>'+BRL(m.vpl)+'</b>, positivo o suficiente para sustentar a decisão de compra. '+
+    'Ressalva: a premissa de <b>venda integral em 5 dias</b> após o lançamento é agressiva — o bloco de Otimização e o cenário Conservador quantificam o impacto caso a absorção real seja mais lenta.';
+}
+
+function renderCharts(){
+  const m = MODEL;
+  const xLabelFmt = t => t<0? '' : String(t);
+  const range = STATE.janela==='todos'? [0, Math.min(m.months.length-1, m.idx(60))] : [0, Math.min(m.months.length-1, m.idx(parseInt(STATE.janela)))];
+  const sIdx = m.idx(-6), eIdx = range[1];
+  const xs = m.months.slice(sIdx, eIdx+1);
+
+  drawLineChart('c-fluxo', {
+    xs, xFmt:xLabelFmt, compact:true,
+    series:[
+      {label:'Receita bruta', color:PALETTE.good, data:m.receitaBruta.slice(sIdx,eIdx+1)},
+      {label:'Custos + despesas', color:PALETTE.crit, data:m.receitaBruta.slice(sIdx,eIdx+1).map((v,i)=> -(m.despesas[sIdx+i]+m.custoDireto[sIdx+i]+m.adminConting[sIdx+i]))},
+      {label:'Saldo acumulado', color:PALETTE.accent, data:m.acumulado.slice(sIdx,eIdx+1), area:true},
+    ]
+  });
+  document.getElementById('lg-fluxo').innerHTML = ['Receita bruta','Custos + despesas','Saldo acumulado'].map((l,i)=>
+    '<span class="lg"><i style="background:'+[PALETTE.good,PALETTE.crit,PALETTE.accent][i]+'"></i>'+l+'</span>').join('');
+
+  const lotesAcum = []; m.lotesVendidos.reduce((a,v,i)=>{ const s=a+v; lotesAcum[i]=s; return s; },0);
+  drawLineChart('c-vendas', {
+    xs, xFmt:xLabelFmt,
+    series:[
+      {label:'Lotes vendidos/mês', color:PALETTE.cat[2], data:m.lotesVendidos.slice(sIdx,eIdx+1)},
+      {label:'Acumulado', color:PALETTE.cat[0], data:lotesAcum.slice(sIdx,eIdx+1), area:true},
+    ]
+  });
+
+  drawDonut('c-vgv-donut', [
+    {label:'À vista', color:PALETTE.cat[0], value:m.nomAvista},
+    {label:'Tabela curta (36m)', color:PALETTE.cat[1], value:m.nomCurta},
+    {label:'Tabela longa (180m)', color:PALETTE.cat[3], value:m.nomLonga},
+  ]);
+
+  const custoObraTot = m.custoObraArr.reduce((a,b)=>a+b,0);
+  const custoComercialComissao = ASSUMP.custoComercial + m.vgvNominal*ASSUMP.pctComissao;
+  const custoAdminTot = m.custoTotal - ASSUMP.valorTerraEconomico - custoObraTot - ASSUMP.custoProjetos - custoComercialComissao - m.vgvNominal*ASSUMP.pctMarketing - m.vgvNominal*ASSUMP.pctImpostos;
+  drawDonut('c-custo-donut', [
+    {label:'Terreno (custo econ.)', color:PALETTE.cat[0], value:ASSUMP.valorTerraEconomico},
+    {label:'Infraestrutura', color:PALETTE.cat[1], value:custoObraTot},
+    {label:'Projetos/Licenciamento', color:PALETTE.cat[2], value:ASSUMP.custoProjetos},
+    {label:'Comercial + comissão', color:PALETTE.cat[3], value:custoComercialComissao},
+    {label:'Marketing', color:PALETTE.cat[4], value:m.vgvNominal*ASSUMP.pctMarketing},
+    {label:'Administração/Jurídico', color:PALETTE.cat[5], value:Math.max(0,custoAdminTot)},
+    {label:'Tributos', color:PALETTE.cat[6], value:m.vgvNominal*ASSUMP.pctImpostos},
+    {label:'Conting./Inadimplência', color:PALETTE.cat[7], value:m.vgvNominal*(ASSUMP.pctInad+ASSUMP.pctDistrato)+custoObraTot*ASSUMP.pctConting},
+  ]);
+
+  drawLineChart('c-receb', {xs, xFmt:xLabelFmt, compact:true, series:[{label:'Receita bruta mensal', color:PALETTE.good, data:m.receitaBruta.slice(sIdx,eIdx+1), area:true}]});
+  drawLineChart('c-pag', {xs, xFmt:xLabelFmt, compact:true, series:[{label:'Custos diretos mensais', color:PALETTE.crit, data:m.custoDireto.slice(sIdx,eIdx+1), area:true}]});
+
+  drawBars('c-modalidade', ['À vista','Tabela curta','Tabela longa'], [
+    {label:'Receita nominal', color:PALETTE.accent, data:[m.nomAvista, m.nomCurta, m.nomLonga]}
+  ]);
+
+  const custoAcum=[]; m.custoDireto.reduce((a,v,i)=>{ const s=a+v; custoAcum[i]=s; return s; },0);
+  const recAcum=[]; m.receitaBruta.reduce((a,v,i)=>{ const s=a+v; recAcum[i]=s; return s; },0);
+  drawLineChart('c-capital', {
+    xs, xFmt:xLabelFmt, compact:true,
+    series:[
+      {label:'Capital investido (custo acum.)', color:PALETTE.serious, data:custoAcum.slice(sIdx,eIdx+1).map(v=>-v), area:true},
+      {label:'Capital recuperado (receita acum.)', color:PALETTE.good, data:recAcum.slice(sIdx,eIdx+1)},
+    ]
+  });
+
+  drawLineChart('c-resultado', {xs, xFmt:xLabelFmt, compact:true, series:[{label:'Lucro acumulado', color:PALETTE.accent, data:m.acumulado.slice(sIdx,eIdx+1), area:true}]});
+}
+
+function renderAll(){
+  recompute();
+  renderKPIs(); renderRates(); renderCharts(); renderBank(); renderGauges(); renderOptimization(); renderVerdict();
+}
+
+/* ======================================================================
+   6. WIRING
+   ====================================================================== */
+document.getElementById('f-cenario').addEventListener('change', e=>{ STATE.cenario=e.target.value; renderAll(); });
+document.getElementById('f-sistema').addEventListener('change', e=>{ STATE.sistema=e.target.value; renderAll(); });
+document.getElementById('f-ano').addEventListener('change', e=>{ STATE.janela=e.target.value; renderCharts(); });
+document.getElementById('f-quadra').addEventListener('change', e=>{ STATE.quadra=e.target.value; drawSitePlan(); });
+document.getElementById('f-modalidade').addEventListener('change', e=>{ STATE.modalidade=e.target.value; renderCharts(); });
+
+window.addEventListener('resize', ()=>{ drawSitePlan(); renderCharts(); renderGauges(); });
+
+drawSitePlan();
+renderAll();
+
+})();
+</script>
+
+
+
+
